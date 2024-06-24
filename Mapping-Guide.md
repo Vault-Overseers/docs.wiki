@@ -62,6 +62,8 @@ There are also random loot spawners which will pick an item at random from its l
 
 We also use certain loot spawners but these aren't typical spawners like we mean here, those are filled storage variants of certain entities, structures and furnitue, more on that soon.
 
+## Z-Levels, Ladders and Elevators
+
 # Guidelines
 
 ## Power
