@@ -21,13 +21,15 @@ If you need additional planet guidance, check [here](https://docs.spacestation14
 
 If you use the zoom command in console, for example `zoom 5`, you'll notice the map is all black apart from where you are. The black tiles are procedurally generated when the map is initialised. Therefore they will be filled in with tiles, entities and decals when we run the map. To avoid the map deleting what we make, we must first place down a tile before we put any of our own entities on top. Check out the "placing things" section below. For now this means if you want to place something in the wasteland, like a tree, corpse, some loot or anything at all, you place a wasteland tile down first. If you want to place buildings or roads, feel free to place any tile you want. You might want to surround anything you build with a single wasteland tile so that things aren't generated too close to it. Once you place a tile though that's it. No more procgen there, so be careful or you may need to reload an older save or autosave.
 
-## Placing Stuff
+## Tools, Tips and Spawn Menus
 First thing to address is we're mapping in an engine made for space station 14. That means there will be a lot of things in the entity and tile menu that we won't want to use. For the most part we will try and remove these over time but until then, most entities are prefixed with N14. So in the entity spawn menu for example you can type `N14Door` to get a list of doors, `N14Wall`, `N14Weapon` etc etc. This isn't always the case and it can get clunky so experiment and search.
 
 ### Entity Menu
 The entity menu can be accessed by pressing `F5` or in the `B` menu. See the note above regarding entity IDs.
 
-Make sure to rotate entities to their correct directions. If they don't have an obvious direction just place them south. Some entities have directions specified in their name suffix such as certain large shelves. Make sure to place them facing that direction otherwise their bounding box will be wrong. To check this press `B` and at the bottom of the list `showbb`
+Make sure to rotate entities to their correct directions. If they don't have an obvious direction just place them south. Some entities have directions specified in their name suffix such as certain large shelves. Make sure to place them facing that direction otherwise their bounding box will be wrong. To check this press `B` and at the bottom of the list `showbb`.
+
+Some entities also use their rotations for totally different or special versions of the sprites, for example road signs use the rotations for different sign heads, and counters have different east west sprites depending on if they are the end of the counter, or the middle of a counter.
 
 In general avoid using any SS14 assets unless you must, if you must, make a note and request a fallout version in discord from our spriters.
 
@@ -59,3 +61,12 @@ There are some timed spawners which will spawn an animal at an interval X amount
 There are also random loot spawners which will pick an item at random from its list based on probability and spawn it on round start.
 
 We also use certain loot spawners but these aren't typical spawners like we mean here, those are filled storage variants of certain entities, structures and furnitue, more on that soon.
+
+# Guidelines
+
+## Power
+If your building is intended to have power or did have power before the war, place a breaker box which is ID `N14APCBreaker`. These have zero power storage like in SS14 and are purely a way to convert MV power to LV power. It is up to you the mapper on if these are fully working or an APC frame, whether they are wired with LV or have been stripped or broken up.
+
+Most buildings should have at least one Breaker however not many will have their own generators. In towns or cities there should be one building designated for a substation `N14Substation` which may or may not have its own generator, `N14GeneratorFusioncore` or `N14GeneratorPrewar`, the latter can take fuel oils for power. For bunkers you can use the enclave fusion generator, for the vault the mini fusion generator or vault-tec reactor. The pre-war reactor in the floor is for the main power station of a map.
+
+The end goal is to have a main power station on the map that can fully power the map, with one of the optional goals in a round being to restore the power network. What this looks like right now is unknown as running HV cables everywhere is ugly.
