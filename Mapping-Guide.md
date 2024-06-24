@@ -29,7 +29,33 @@ The entity menu can be accessed by pressing `F5` or in the `B` menu. See the not
 
 Make sure to rotate entities to their correct directions. If they don't have an obvious direction just place them south. Some entities have directions specified in their name suffix such as certain large shelves. Make sure to place them facing that direction otherwise their bounding box will be wrong. To check this press `B` and at the bottom of the list `showbb`
 
+In general avoid using any SS14 assets unless you must, if you must, make a note and request a fallout version in discord from our spriters.
+
 ### Tile Menu
 Now menus can be quite buggy, so try not to have too many open at once (especially the decal menu) or press too many things at once. The tile menu can be accessed by pressing `F6` or in the `B` menu again. There are a lot of SS14 tiles in there as well as tons of our own. Try not to use SS14 ones where possible. In addition we have some high quality tiles with the name / ID prefix `MS13`. Use these where possible.
 
 You'll notice in the tile menu there's a load of different sprites in a row for most of the tiles. These are variants. When you're done mapping you can type the `variantize` command in console followed by the grid number and it will randomise all the tiles on the map to other variants. Good for breaking up patterns. Find the grid number by typing `lsgrid` in console to list grids.
+
+### Decals
+By far the clunkiest and most problematic menu to use. Make sure to close all other menus when dealing with decals. This menu can be accessed again through `F8` or the `B` menu. There's lots of decals in the menu again that aren't applicable to us, this will be reduced over time.
+
+By default left click will place a decal and right click will remove it. You can't use shift or ctrl click like with entities so you have to place them manually. The sprites will have their default color as specified in their sprite file however you can tick the `custom color` box and mess with the RGB slider, OR hit the palette button to get pre determined colors. In that new tab there's the `advanced` drop down at the bottom with lots of other color palettes in.
+
+Snap to tile is a handy option for placing things like dirt or centrally placing lines but freehand is best for anything natural like plants, grass etc.
+
+Cleanable allows the decal to be removed with cleaning products in game, especially important for dirt decals so players can reclaim areas.
+
+Rotation is important as a lot of sprites are singular and need rotated to 90, 180 or 270 degrees to fit areas.
+
+Draw depth allows you to overlay sprites correctly e.g. warning tape over other sprites.
+
+And finally remember your alpha channel when placing decals. Things aren't pristine anymore even in the vault, you'll want some level of weathering and to do this use the alpha.
+
+### Spawners and Loot
+So you can't directly place mobs in mapping mode, you must place a spawner and when the map is initialised it will spawn the correct mob. To see spawners, including player spawn points, warp markers etc hit `B` then `show spawns`.
+
+There are some timed spawners which will spawn an animal at an interval X amount of times all defined in yaml.
+
+There are also random loot spawners which will pick an item at random from its list based on probability and spawn it on round start.
+
+We also use certain loot spawners but these aren't typical spawners like we mean here, those are filled storage variants of certain entities, structures and furnitue, more on that soon.
