@@ -65,6 +65,14 @@ We also use certain loot spawners but these aren't typical spawners like we mean
 ## Z-Levels, Ladders and Elevators
 
 # Guidelines
+## Saving and Loading maps on official servers
+When mapping on the official Nuclear14 server be sure to follow the below guidance on saving and loading maps to help reduce conflicts or loss of work.
+
+**Loading**
+When joining the server, first check to see if anyone else is online in chat or by typing the command `adminwho`, which will return a list of any mappers online. Alternatively check the discord for recent activity in the **mapping** channel. If nobody is online you can run `lsmap` to see if any maps are currently open and in use. Usually this is a high number like 100 or 200, different from the first sequence of numbers. If nothing comes back, you're free to follow the guidance above for starting or creating a map. For **Loading** an existing map, be sure to load the latest version sorted by date, this should be in the superior format of DD-MM or day-month. This will look something like `mapping 100 /Maps/0307/sunnyvale.yml` If you want to make sure you're on the newest version, try the date ahead like `/Maps/04` and if it doesn't autocomplete then it doesn't exist. If the current date doesn't work, try the next date before. Usually `Maps/0` `Maps/1` and `Maps/2` will return a list of autocomplete options. Find the newest one. DD-MM is superior for a lot of reasons but for us, the day is the most important as the files will be pruned regularly so it will rarely be a different month.
+
+**Saving**
+When saving the map, use the above logic. Tell anyone else on the server you're about to save and to what directory so that they know what to save it to later on. For example you might be in a different timezone to them, so they might save it on `Maps/0407` then sign off, then you might save your work on `Maps/0307` and your work will be lost, as the next person on will load `0407`. Try to remember to save in `EST` or `UTC-5` for remembering your dates, as this is the local time of the server and can be used to locate backups easier.
 
 ## Power
 If your building is intended to have power or did have power before the war, place a breaker box which is ID `N14APCBreaker`. These have zero power storage like in SS14 and are purely a way to convert MV power to LV power. It is up to you the mapper on if these are fully working or an APC frame, whether they are wired with LV or have been stripped or broken up.
@@ -72,3 +80,6 @@ If your building is intended to have power or did have power before the war, pla
 Most buildings should have at least one Breaker however not many will have their own generators. In towns or cities there should be one building designated for a substation `N14Substation` which may or may not have its own generator, `N14GeneratorFusioncore` or `N14GeneratorPrewar`, the latter can take fuel oils for power. For bunkers you can use the enclave fusion generator, for the vault the mini fusion generator or vault-tec reactor. The pre-war reactor in the floor is for the main power station of a map.
 
 The end goal is to have a main power station on the map that can fully power the map, with one of the optional goals in a round being to restore the power network. What this looks like right now is unknown as running HV cables everywhere is ugly.
+
+## Loot
+When mapping for the roleplay gamemode, avoid using any respawning or refilling loot containers. Generally all loot filled variants of objects have the ID `N14Loot` and their suffix in brackets will tell you what loot pool it is using, e.g. domestic, medical, military etc.
